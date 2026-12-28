@@ -122,4 +122,28 @@ function aplicar(){const a=revisar();if(!a)return;a.forEach((m,i)=>{if(m)rep[i].
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+// Categorías personalizadas
+const movBase=mov;
+mov=function(t,id){
+  movBase(t,id);
+  if(t!='g')return;
+  const lista=$('#f_cat'),campo=document.createElement('input');
+  campo.id='f_cat';
+  campo.required=true;
+  campo.placeholder='Elige o escribe una';
+  campo.setAttribute('list','cats');
+  campo.value=id?lista.value:'';
+  campo.oninput=()=>campo.value=campo.value.toUpperCase().replace(/[<>&]/g,'');
+  const opciones=document.createElement('datalist');
+  opciones.id='cats';
+  Object.keys(CAT).forEach(c=>opciones.append(new Option(c,c)));
+  lista.replaceWith(campo);
+  campo.after(opciones);
+};
+const renderBase=render;
+render=function(){
+  d.mov.forEach(x=>{if(x.t=='g'&&!CAT[x.cat])CAT[x.cat]='--lago'});
+  renderBase();
+};
+render();
 </script></body></html>
